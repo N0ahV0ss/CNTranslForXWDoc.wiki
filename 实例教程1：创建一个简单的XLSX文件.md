@@ -1,8 +1,6 @@
 [英文原文链接](https://xlsxwriter.readthedocs.io/tutorial01.html
 
-Tutorial 1: Create a simple XLSX file
-
-Let’s start by creating a simple spreadsheet using Python and the XlsxWriter module.
+让我们通过使用Python和XlsxWriter模块创建一个简单的电子表格来开始我们的教程。
 
 Say that we have some data on monthly outgoings that we want to convert into an Excel XLSX file:
 
@@ -15,7 +13,7 @@ Say that we have some data on monthly outgoings that we want to convert into an 
 
 To do that we can start with a small program like the following:
 
-import xlsxwriter
+    import xlsxwriter
 
     # Create a workbook and add a worksheet.
 
@@ -50,11 +48,11 @@ import xlsxwriter
 
     # Write a total using a formula.
 
-worksheet.write(row, 0, 'Total')
+    worksheet.write(row, 0, 'Total')
 
-worksheet.write(row, 1, '=SUM(B1:B4)')
+    worksheet.write(row, 1, '=SUM(B1:B4)')
 
-workbook.close()
+    workbook.close()
 
 If we run this program we should get a spreadsheet that looks like this:
 
@@ -64,13 +62,13 @@ This is a simple example but the steps involved are representative of all progra
 
 The first step is to import the module:
 
-import xlsxwriter
+    import xlsxwriter
 
 The next step is to create a new workbook object using the Workbook() constructor.
 
 Workbook() takes one, non-optional, argument which is the filename that we want to create:
 
-workbook = xlsxwriter.Workbook('Expenses01.xlsx')
+    workbook = xlsxwriter.Workbook('Expenses01.xlsx')
 
 Note
 
@@ -90,7 +88,7 @@ By default worksheet names in the spreadsheet will be Sheet1, Sheet2 etc., but w
 
 We can then use the worksheet object to write data via the write() method:
 
-worksheet.write(row, col, some_data)
+    worksheet.write(row, col, some_data)
 
 Note
 
@@ -98,23 +96,19 @@ Throughout XlsxWriter, rows and columns are zero indexed. The first cell in a wo
 
 So in our example we iterate over our data and write it out as follows:
 
-# Iterate over the data and write it out row by row.
-
-for item, cost in (expenses):
-
-    worksheet.write(row, col,     item)
-
-    worksheet.write(row, col + 1, cost)
-
-    row += 1
+    # Iterate over the data and write it out row by row.
+    for item, cost in (expenses):
+        worksheet.write(row, col,     item)
+        worksheet.write(row, col + 1, cost)
+        row += 1
 
 We then add a formula to calculate the total of the items in the second column:
 
-worksheet.write(row, 1, '=SUM(B1:B4)')
+    worksheet.write(row, 1, '=SUM(B1:B4)')
 
 Finally, we close the Excel file via the close() method:
 
-workbook.close()
+    workbook.close()
 
 And that’s it. We now have a file that can be read by Excel and other spreadsheet applications.
 
