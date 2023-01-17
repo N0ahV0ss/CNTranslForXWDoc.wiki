@@ -26,19 +26,19 @@
     # 从全表左上角第一个单元格开始，行和列的第1个是“0”
     row = 0
     col = 0
-    # Iterate over the data and write it out row by row.
+    # 遍历全部数据并且逐行写入表格。
     for item, cost in (expenses):
         worksheet.write(row, col,     item)
         worksheet.write(row, col + 1, cost)
         row += 1
-    # Write a total using a formula.
+    # 使用公式进行求和。
     worksheet.write(row, 0, 'Total')
     worksheet.write(row, 1, '=SUM(B1:B4)')
     workbook.close()
 
-If we run this program we should get a spreadsheet that looks like this:
+当我们运行这个程序后，我们会得到如下图的表格:
 
-_images/tutorial01.png
+【图片预留位置】
 
 This is a simple example but the steps involved are representative of all programs that use XlsxWriter, so let’s break it down into separate parts.
 
