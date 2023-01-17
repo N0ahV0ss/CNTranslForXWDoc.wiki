@@ -2,7 +2,7 @@
 
 让我们通过使用Python和XlsxWriter模块创建一个简单的电子表格来开始我们的教程。
 
-Say that we have some data on monthly outgoings that we want to convert into an Excel XLSX file:
+如果我们想把下面这些每月支出的数据转换成Excel XLSX文件的话：
 
     expenses = (
         ['Rent', 1000],
@@ -11,47 +11,29 @@ Say that we have some data on monthly outgoings that we want to convert into an 
         ['Gym',    50],
     )
 
-To do that we can start with a small program like the following:
+我们可以通过下面这个简单的程序来实现这个目的：
 
     import xlsxwriter
-
-    # Create a workbook and add a worksheet.
-
-    workbook = xlsxwriter.Workbook('Expenses01.xlsx')
-
-    worksheet = workbook.add_worksheet()
-
+    workbook = xlsxwriter.Workbook('Expenses01.xlsx')  # 创建一个工作簿。
+    worksheet = workbook.add_worksheet()               # 添加一个工作表。
     # Some data we want to write to the worksheet.
-
     expenses = (
         ['Rent', 1000],
         ['Gas',   100],
         ['Food',  300],
         ['Gym',    50],
     )
-
-    # Start from the first cell. Rows and columns are zero indexed.
-
+    # 从全表左上角第一个单元格开始，行和列的第1个是“0”
     row = 0
-
     col = 0
-
     # Iterate over the data and write it out row by row.
-
     for item, cost in (expenses):
-
         worksheet.write(row, col,     item)
-
         worksheet.write(row, col + 1, cost)
-
         row += 1
-
     # Write a total using a formula.
-
     worksheet.write(row, 0, 'Total')
-
     worksheet.write(row, 1, '=SUM(B1:B4)')
-
     workbook.close()
 
 If we run this program we should get a spreadsheet that looks like this:
