@@ -40,21 +40,21 @@
 
 【图片预留位置】
 
-This is a simple example but the steps involved are representative of all programs that use XlsxWriter, so let’s break it down into separate parts.
+这个程序很简单，但是涉及的步骤却代表了所有使用XlsxWriter的程序。现在我们来一步步拆开分析这个程序。
 
-The first step is to import the module:
+第一步是引入这个模块。
 
     import xlsxwriter
 
-The next step is to create a new workbook object using the Workbook() constructor.
+第二步是使用Workbook()方法创建一个工作簿对象。
 
-Workbook() takes one, non-optional, argument which is the filename that we want to create:
+Workbook() 方法必须要收到一个且只要一个参数作为我们创建的工作簿的名称：
 
     workbook = xlsxwriter.Workbook('Expenses01.xlsx')
 
-Note
+提示：
 
-XlsxWriter can only create new files. It cannot read or modify existing files.
+XlsxWriter只能创建新文件，不能读取或修改已存在的文件。
 
 The workbook object is then used to add a new worksheet via the add_worksheet() method:
 
